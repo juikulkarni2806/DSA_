@@ -10,3 +10,5 @@ data={
 }
 df=pd.DataFrame(data)
 print(df)
+print(df.shape)
+print(df.columns)
