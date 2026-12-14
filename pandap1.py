@@ -11,9 +11,10 @@ data={
     "NT":[35,55,42,63]
 }
 df=pd.DataFrame(data)
-print(df)
-print(df.shape)
-print(df.columns)
-print(df.index)
-print(df.size)
-print(df.dtypes)
+# print(df)
+# print(df.shape)
+# print(df.columns)
+# print(df.index)
+# print(df.size)
+# print(df.dtypes)
+print(df[["Name","Python","DSA"]])
