@@ -1,8 +1,10 @@
 import numpy as np 
 import pandas as pd 
-marks=np.array([[78,82,72,75],[65,70,72,75],[88,92,85,74],[35,55,42,63]])
+#marks=np.array([[78,82,72,75],[65,70,72,75],[88,92,85,74],[35,55,42,63]])
 #print(marks)
+
 data={
+    "Name":["Neha","Rohit","Swara","Reva"],
     "Python":[78,82,72,75],
     "DSA":[65,70,72,75],
     "DBMS":[88,92,85,74],
