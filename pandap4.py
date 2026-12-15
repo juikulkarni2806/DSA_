@@ -39,9 +39,37 @@ category_report=df.groupby("Category").agg(
     Avg_Unit_price=("Price","mean")
 )
 # print(category_report.round(2))
-print("Total Revenue:",df["Revenue"].sum())
-print("Total Quantity Sold:",df["Quantity"].sum())
-print("Average Revenue per Order:",df["Revenue"].mean())
-print("Highest Order revenue:",df["Revenue"].max())
-print("Lowest Order revenue:",df["Revenue"].min())
-print("TotalOrder:",df["OrderID"].count())
+# print("Total Revenue:",df["Revenue"].sum())
+# print("Total Quantity Sold:",df["Quantity"].sum())
+# print("Average Revenue per Order:",df["Revenue"].mean())
+# print("Highest Order revenue:",df["Revenue"].max())
+# print("Lowest Order revenue:",df["Revenue"].min())
+# print("TotalOrder:",df["OrderID"].count())
+#Concatinating
+group1=pd.DataFrame({
+    "Name":["Swara","Bharat"],
+    "Marks":[85,67]
+})
+group2=pd.DataFrame({
+    "Name":["Charu","Dev"],
+    "Marks":[65,95]
+})
+combined=pd.concat(
+    [group1,group2],
+    ignore_index=True
+)
+print(combined)
+#Date and Time Data
+sensor_data=pd.DataFrame({
+    "date":[
+        "2026-12-01 09:00",
+        "2026-12-01 10:00",
+        "2026-12-01 11:00",
+        "2026-12-02 09:00",
+        "2026-12-02 10:00"
+    ],
+    "Temperature":[25,30,31,29,31],
+    "Humidity":[65,60,58,63,61]
+})
+sensor_data["date"]=pd.to_datetime(sensor_data["date"])
+print(sensor_data)
