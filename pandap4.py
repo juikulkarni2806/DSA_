@@ -22,4 +22,20 @@ disc_rates={
 }
 df["Discount_Rate"]=df["Category"].map(disc_rates)
 df["Final_Price"]=(df["Price"]*(1-df["Discount_Rate"]))
-print(df[["Product","Category","Price","Discount_Rate","Final_Price"]])
+# print(df[["Product","Category","Price","Discount_Rate","Final_Price"]])
+
+# Grouping
+category_sales=df.groupby("Category")["Revenue"].sum()
+print(category_sales)
+
+category_qty=df.groupby("Category")["Quantity"].sum()
+# print(category_qty)
+#Multiple Aggregate
+category_report=df.groupby("Category").agg(
+    Total_ord=("OrderID","count"),
+    Total_qty=("Quantity","sum"),
+    Total_rev=("Revenue","sum"),
+    Avg_order_revenue=("Revenue","mean"),
+    Avg_Unit_price=("Price","mean")
+)
+print(category_report.round(2))
