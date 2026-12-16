@@ -79,4 +79,14 @@ df.groupby("Product")["Revenue"].sum().plot(
     kind="bar",
     title="Product wise Revenue"
 )
+# plt.show()
+sensor_data["Temperature"].plot(
+    kind="hist",
+    title="Temperature Distribution",
+    bins=5
+)
+# plt.show()
+sensor_data["Temperature"].plot(
+    kind="line",
+    title="Temperature variation")
 plt.show()
