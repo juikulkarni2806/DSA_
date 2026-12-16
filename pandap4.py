@@ -1,4 +1,6 @@
 import pandas as pd
+import matplotlib.pyplot as plt
+import pandas as pd
 df=pd.read_csv("sales.csv")
 # print(df)
 df["Revenue"]=df["Quantity"]*df["Price"]
@@ -73,3 +75,8 @@ sensor_data=pd.DataFrame({
 })
 sensor_data["date"]=pd.to_datetime(sensor_data["date"])
 print(sensor_data)
+df.groupby("Product")["Revenue"].sum().plot(
+    kind="bar",
+    title="Product wise Revenue"
+)
+plt.show()
